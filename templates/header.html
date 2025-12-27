@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>Freelancers</title>
+<style>
+body 
+{ 
+    margin: 0;
+    font-family: Arial, sans-serif; 
+    background: #ffffff; color: #222; 
+    }
+header 
+{ 
+    background: linear-gradient(45deg,#8e54e9,#4776e6,#8e54e9); 
+    color: white; 
+    padding: 15px 40px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    } 
+header h1 
+{ 
+    margin: 0; 
+    font-size: 24px; 
+    }
+nav a 
+{ 
+    margin-left: 20px;
+    color: white; 
+    text-decoration: none; 
+    font-size: 16px; 
+    transition: 0.3s; 
+    } 
+nav a:hover 
+{ 
+    opacity: 0.7; 
+} 
+footer 
+{ 
+    background: linear-gradient(45deg,#8e54e9,#4776e6,#8e54e9); 
+    color: white; 
+    text-align: center; 
+    padding: 20px; 
+    margin-top: 50px; 
+    }
+.login-wrapper 
+{ 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    height: 85vh; 
+    } 
+.glass-card 
+{ 
+    background: #8e54e9; 
+    backdrop-filter: blur(12px); 
+    border-radius: 18px; 
+    padding: 35px 28px; 
+    border: 1px solid rgba(255,255,255,0.12); 
+    color: white; 
+    transition: 0.3s; 
+    }
+.glass-card:hover 
+{ 
+    box-shadow: 0 0 50px #8e54e9; 
+    transform: translateY(-4px); 
+    }
+.glass-title 
+{ 
+    color: #1d024a; 
+    font-weight: 700; 
+    font-size: 2rem; 
+    text-shadow: 0 0 8px #8e54e9; 
+    } 
+.form-control 
+{ 
+    background: white; 
+    border: 1px solid rgba(255,255,255,0.2); 
+    color: #555; 
+    }
+.form-control::placeholder 
+{ 
+    color: #555; 
+    } 
+
+.btn-neon {
+    background: #1d024a; 
+    color: white;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 8px 14px;
+    border: none;
+    transition: all 0.25s ease;
+}
+
+.btn-red {
+    background: crimson;
+    color: white;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 8px 14px;
+    border: none;
+    transition: all 0.25s ease;
+}
+
+.btn-neon:hover {
+    background: #ffffff;
+    color: #1d024a;
+    box-shadow: 0 0 12px rgba(29, 2, 74, 0.6);
+}
+
+.job-card {
+    display: flex;
+    flex-direction: column;
+    height: 260px;       
+}
+
+.job-desc {
+    font-size: 14px;
+    color: #f1f5f9;
+    margin-bottom: 12px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.job-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+    font-weight: 500;
+}
+
+.job-actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 10px;
+}
+
+</style>
+</head>
+<body>
+<main>
+    <header>
+    <h1>ServiceConnect</h1>
+
+    <nav>
+        <a href="/core/home/">Home</a>
+
+        {% if user %}
+
+            {% if user.role.name == "Client" %}
+                <a href="/core/client-home/">Dashboard</a>
+                <a href="/core/post-job/">Post Job</a>
+                <a href="#">My Projects</a>
+                <a href="#">Hire Freelancers</a>
+
+            {% elif user.role.name == "Freelancer" %}
+                <a href="/core/freelancer-home/">Dashboard</a>
+                <a href="#">My Gigs</a>
+                <a href="/core/browse-jobs/">Browse Jobs</a>
+                <a href="#">Earnings</a>
+            {% endif %}
+
+            <a href="/core/logout/" class="fw-bold">Logout</a>
+
+        {% else %}
+            <a href="/core/login/">Login</a>
+            <a href="/core/signup/">Signup</a>
+        {% endif %}
+    </nav>
+    </header>

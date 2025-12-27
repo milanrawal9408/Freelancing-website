@@ -1,0 +1,32 @@
+{% include 'header.html' %}
+
+<div class="container login-wrapper">
+    <div class="col-lg-5 col-md-7 col-10">
+        <div class="glass-card">
+
+            <h3 class="glass-title text-center mb-3">Post a Job</h3>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <label class="form-label">Job Title</label>
+                <input type="text" name="title" class="form-control mb-3">
+
+                <label class="form-label">Description</label>
+                <textarea name="description" class="form-control mb-3"></textarea>
+
+                <label class="form-label">Budget</label>
+                <input type="number" name="budget" class="form-control mb-3">
+
+                <button type="submit" class="btn btn-neon w-100">Post Job</button>
+            </form>
+
+            {% if error %}
+            <div class="alert alert-danger mt-3">{{ error }}</div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+{% include 'footer.html' %}

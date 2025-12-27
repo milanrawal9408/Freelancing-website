@@ -1,0 +1,28 @@
+{% include 'header.html' %}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Browse Jobs</h2>
+
+    <div class="row g-4">
+        {% for job in jobs %}
+        <div class="col-lg-4 col-md-6 col-sm-12">
+            {% include 'partials/job_card.html' with job=job show_actions=True %}
+
+            {% if job.id in applied_jobs %}
+                <button class="btn btn-secondary btn-sm" disabled>
+                    Applied
+                </button>
+            {% else %}
+                <form method="post" action="/core/apply-job/{{ job.id }}/">
+                    {% csrf_token %}
+                    <button class="btn btn-neon btn-sm">
+                        Apply
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% include 'footer.html' %}

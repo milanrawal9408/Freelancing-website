@@ -1,0 +1,27 @@
+{% include 'header.html' %}
+
+<div class="container mt-5">
+    <h2 class="mb-4">My Posted Jobs</h2>
+
+    {% if jobs %}
+    <div class="row g-4">
+
+        {% for job in jobs %}
+        <div class="col-lg-4 col-md-6 col-sm-12">
+            {% include 'partials/job_card.html' with job=job show_actions=True %}
+            
+            {% block actions %}
+                <a href="#" class="btn btn-neon btn-sm">Edit</a>
+                <a href="#" class="btn btn-red btn-sm">Delete</a>
+            {% endblock %}
+        </div>
+        {% endfor %}
+
+    </div>
+    {% else %}
+        <p>No jobs posted yet.</p>
+        <a href="/core/post-job/" class="btn btn-neon mt-2">Post Your First Job</a>
+    {% endif %}
+</div>
+
+{% include 'footer.html' %}

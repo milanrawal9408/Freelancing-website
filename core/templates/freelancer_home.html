@@ -1,0 +1,27 @@
+{% include 'header.html' %}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Latest Jobs</h2>
+
+    {% if jobs %}
+    <div class="row g-4">
+
+        {% for job in jobs %}
+        <div class="col-lg-4 col-md-6 col-sm-12">
+            {% include 'partials/job_card.html' with job=job show_actions=True %}
+
+            {% block actions %}
+                <a href="/core/browse-jobs/" class="btn btn-neon btn-sm">
+                    View More
+                </a>
+            {% endblock %}
+        </div>
+        {% endfor %}
+
+    </div>
+    {% else %}
+        <p>No jobs available.</p>
+    {% endif %}
+</div>
+
+{% include 'footer.html' %}

@@ -1,0 +1,38 @@
+{% include 'header.html' %}
+<div class="container login-wrapper">
+        <div class="col-lg-4 col-md-6 col-10">
+            <div class="glass-card">
+                <div class="text-center mb-3">
+                    <h3 class="glass-title">Login</h3>
+                </div>
+
+                <form action="/core/login/" method="post">
+                    {% csrf_token %}
+
+                    <label class="form-label">Email Id</label>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" name="email" required placeholder="Enter your email id">
+                    </div>
+
+                    <label class="form-label">Password</label>
+                    <div class="input-group mb-3">
+                        <input type="password" class="form-control" id="passwordInput" name="password" required placeholder="Enter your password">
+                        </span>
+                    </div>
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-neon">Submit</button>
+                         <p style="color: #1d024a;">Not registered yet?<a style="color: white;" href="/core/signup/">Click here!</a></p>
+                    </div>
+                    <p style="color: red;">{{ error }}</p>
+                </form>
+
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show mt-3 auto-alert" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% include 'footer.html' %}
